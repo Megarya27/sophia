@@ -1,0 +1,169 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: #F9F9F4;
+  --foreground: #2C3E35;
+  --card: #FFFFFF;
+  --card-foreground: #2C3E35;
+  --popover: #FFFFFF;
+  --popover-foreground: #2C3E35;
+  --primary: #4A7C59;
+  --primary-foreground: #FFFFFF;
+  --secondary: #8A9A8C;
+  --secondary-foreground: #2C3E35;
+  --muted: #E9EBE8;
+  --muted-foreground: #8A9A8C;
+  --accent: #4A7C59;
+  --accent-foreground: #FFFFFF;
+  --destructive: #ef4444;
+  --destructive-foreground: #FFFFFF;
+  --border: #E9EBE8;
+  --input: #E9EBE8;
+  --ring: #4A7C59;
+  --highlight: #D4A373;
+  --stone-gray: #8A9A8C;
+  --amber: #D4A373;
+  --radius: 1.5rem;
+
+  --sophia-serif: var(--font-lora), var(--font-crimson-pro), serif;
+  --sophia-sans: var(--font-plus-jakarta), sans-serif;
+}
+
+.dark {
+  --background: #121814;
+  --foreground: #E0E7E2;
+  --card: #1D2620;
+  --card-foreground: #E0E7E2;
+  --popover: #1D2620;
+  --popover-foreground: #E0E7E2;
+  --primary: #4A7C59;
+  --primary-foreground: #FFFFFF;
+  --secondary: #A3B1A6;
+  --secondary-foreground: #E0E7E2;
+  --muted: #262E28;
+  --muted-foreground: #A3B1A6;
+  --accent: #4A7C59;
+  --accent-foreground: #FFFFFF;
+  --destructive: #ef4444;
+  --destructive-foreground: #E0E7E2;
+  --border: #2A362E;
+  --input: #262E28;
+  --ring: #4A7C59;
+  --highlight: #D4A373;
+  --stone-gray: #6B7F71;
+  --amber: #D4A373;
+}
+
+@theme inline {
+  --font-sans: var(--font-plus-jakarta), 'Geist', sans-serif;
+  --font-serif: var(--font-lora), var(--font-crimson-pro), 'Source Serif 4', serif;
+  --font-mono: 'Geist Mono', 'Geist Mono Fallback';
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+/* ─── Base Typography Scale ─────────────────────────── */
+html {
+  font-size: 16px;
+}
+
+body {
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  /* Replace harsh blue focus ring with sage-green highlighter */
+  *:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(74, 124, 89, 0.2);
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply text-balance tracking-tight;
+  }
+}
+
+/* ─── Sophia Voice Typography ───────────────────────── */
+.font-sophia-voice {
+  font-family: var(--sophia-serif);
+  font-style: italic;
+}
+
+/* ─── Custom Scrollbar ──────────────────────────────── */
+.custom-scrollbar::-webkit-scrollbar { width: 4px; }
+.custom-scrollbar::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 10px; opacity: 0.4; }
+.custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ─── Utility Animations ────────────────────────────── */
+@layer utilities {
+  .scale-102 {
+    transform: scale(1.02);
+  }
+}
+
+@layer components {
+  .pulse-subtle {
+    animation: pulse-subtle 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  .fade-in-up {
+    animation: fade-in-up 0.5s ease-out;
+  }
+
+  .slide-in-left {
+    animation: slide-in-left 0.3s ease-out;
+  }
+}
+
+@keyframes pulse-subtle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.8; }
+}
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slide-in-left {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
